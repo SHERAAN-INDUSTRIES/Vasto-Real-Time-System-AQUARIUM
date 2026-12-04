@@ -6,8 +6,8 @@ export class Authcontroler{
     constructor(private authservice:Authservice){}
 
     @Get("/user")
-    User(){
-        const user:any = this.authservice.Login()
+    User():any{
+        const user:any = this.authservice.SignUp()
         return user
     }
 }
