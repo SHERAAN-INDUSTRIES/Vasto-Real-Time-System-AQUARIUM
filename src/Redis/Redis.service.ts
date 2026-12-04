@@ -13,6 +13,7 @@ export class RedisProvider{
         client.on("error",(error:any)=>{
             console.error("ERROR OCURED ON THE CONNECTION FUNCTION")
             console.log("THIS IS THE ERROR" ,error)
+            return error
         })
 
         if(connection==="connect") await client.connect() 
