@@ -7,7 +7,7 @@ export class Authcontroler{
 
     @Get("/user")
     User(){
-        const user:any = this.authservice.User
+        const user:any = this.authservice.Login()
         return user
     }
 }
