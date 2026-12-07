@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { createClient } from "redis";
+import process from "process";
 
 @Injectable()
 export class RedisProvider{
@@ -23,7 +24,7 @@ export class RedisProvider{
         return client
         
     }
-    async SetString(key:string, value:string){
+    async SetString(key:string, value:string):Promise<string>{
         const client = await this.RedisConnection("connect")
 
         client.on("error",async()=>await this.RedisConnection("disconnect"))
@@ -32,7 +33,7 @@ export class RedisProvider{
         
         return data
     }
-    async GetString(key:string){
+    async GetString(key:string):Promise<string>{
         const client = await this.RedisConnection("connect")
 
         client.on("error",async()=>await this.RedisConnection("disconnect"))
@@ -41,7 +42,7 @@ export class RedisProvider{
         
         return data
     }
-    async SetNumber(key:string, value:number){
+    async SetNumber(key:string, value:number):Promise<string>{
         const client = await this.RedisConnection("connect")
 
         client.on("error",async()=>await this.RedisConnection("disconnect"))
@@ -50,7 +51,7 @@ export class RedisProvider{
         
         return data
     }
-    async GetNumber(key:string){
+    async GetNumber(key:string):Promise<string>{
         const client = await this.RedisConnection("connect")
 
         client.on("error",async()=>await this.RedisConnection("disconnect"))
